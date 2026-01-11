@@ -1,43 +1,37 @@
 import pandas as pd
 import sqlalchemy as sql
-from sqlalchemy.orm import declarative_base, sessionmaker
-from datetime import datetime
-import logging
 from pathlib import Path
-
-
+import logging
 
 logger = logging.getLogger(__name__)
 
 class Load:
-    def load_file_inSQL(self,df:pd.DataFrame,tablename: str):
-        df = df.reset_index()
+    def load_file_inSQL(self, df: pd.DataFrame, tablename: str):
 
         PROJECT_ROOT = Path(__file__).resolve().parents[2]
         DB_PATH = PROJECT_ROOT / "data" / "processed" / "office_building_data.db"
         DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-        engine = sql.create_engine(f"sqlite:///{DB_PATH}", echo=True)
-        
-        Base = declarative_base()
-        
-        class Measurement(Base):
-            __tablename__ = tablename
+        engine = sql.create_engine(f"sqlite:///{DB_PATH}")
 
-            id = sql.Column(sql.Integer, primary_key=True, autoincrement=True)
-            timestamp = sql.Column(sql.DateTime, nullable=False, unique=True)
-            temperature = sql.Column(sql.Float)
-            humidity = sql.Column(sql.Float)
-            co2 = sql.Column(sql.Float)
-            light = sql.Column(sql.Float)
-            pir = sql.Column(sql.Float)
-            
-            logger.info('Database created with table: %s',tablename)
+        # Zorg dat timestamp datetime is
+        df["timestamp"] = pd.to_datetime(df["timestamp"])
 
-        Base.metadata.create_all(engine)
-        
-        try:
-            df.to_sql(tablename,engine,if_exists='append',index=False)
-        except Exception as e:
-            logger.info('No new data to add to table')
+        # Bestaat de tabel al?
+        if engine.dialect.has_table(engine.connect(), tablename):
+            existing = pd.read_sql(
+                f"SELECT timestamp FROM {tablename}",
+                engine,
+                parse_dates=["timestamp"]
+            )
+
+            df = df[~df["timestamp"].isin(existing["timestamp"])]
+
+            logger.info("Adding %s new rows", len(df))
+
+        if not df.empty:
+            df.to_sql(tablename, engine, if_exists="append", index=False)
+        else:
+            logger.info("No new data to add")
+
         engine.dispose()

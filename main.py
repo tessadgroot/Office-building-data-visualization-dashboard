@@ -2,30 +2,19 @@ from src.reader.reader import Reader
 from src.transform.outliers import Outliers
 from src.transform.aggregation import Aggregation
 from src.load.load import Load
+from pathlib import Path
 import logging
 
-logging.basicConfig(
-    filename='office_building_data_visualization_dashboard',
-    level=logging.DEBUG,
-    format="%(asctime)s - %(levelname)s - %(message)s"
-)
-read_data = Reader()
-raw_data = read_data.CSV_file_reader(r'C:\Users\Tessa\office-building-data-visualization-dashboard\data\raw\415')
+logging.basicConfig(level=logging.INFO)
 
-remove_outliers = Outliers()
-processed_data = remove_outliers.remove_outliers(raw_data)
+BASE_DIR = Path(__file__).resolve().parents[0]
+RAW_DATA = BASE_DIR / "data" / "raw" / "415" 
 
-print(processed_data.head())
+df = Reader().CSV_file_reader(RAW_DATA)
+df = Outliers().remove_outliers(df)
 
-temp_mean = Aggregation()
+agg = Aggregation()
+print(agg.mean_max5(df, "temperature"))
+print(agg.mean_min5(df, "temperature"))
 
-temp_max_mean = temp_mean.mean_temp_max5(processed_data)
-temp_min_mean = temp_mean.mean_temp_min5(processed_data)
-
-print(temp_max_mean,temp_min_mean)
-
-load_data = Load()
-load_data.load_file_inSQL(processed_data,'room_415')
-
-print(processed_data['timestamp'])
-
+Load().load_file_inSQL(df, "room_415")
