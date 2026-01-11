@@ -3,13 +3,21 @@ import sqlalchemy as sql
 from sqlalchemy.orm import declarative_base, sessionmaker
 from datetime import datetime
 import logging
+from pathlib import Path
+
+
 
 logger = logging.getLogger(__name__)
 
 class Load:
     def load_file_inSQL(self,df:pd.DataFrame,tablename: str):
         df = df.reset_index()
-        engine = sql.create_engine('sqlite:///data/processed/office_building_data.db', echo=True)
+
+        PROJECT_ROOT = Path(__file__).resolve().parents[2]
+        DB_PATH = PROJECT_ROOT / "data" / "processed" / "office_building_data.db"
+        DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+        engine = sql.create_engine(f"sqlite:///{DB_PATH}", echo=True)
         
         Base = declarative_base()
         
