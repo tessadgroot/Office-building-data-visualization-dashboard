@@ -32,4 +32,4 @@ class Load:
             df.to_sql(tablename,engine,if_exists='append',index=False)
         except Exception as e:
             logger.info('No new data to add to table')
-
+        engine.dispose()
