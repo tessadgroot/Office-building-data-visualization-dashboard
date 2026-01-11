@@ -220,3 +220,6 @@ CREATE TABLE room_562 (
 2026-01-11 18:22:21,450 - INFO - No new data to add to table
 2026-01-11 18:25:21,986 - INFO - There are 2043 outliers removed from the dataset
 2026-01-11 18:25:21,995 - INFO - There are 1064 outliers removed from the dataset
+2026-01-11 18:27:07,893 - ERROR - No such comm target registered: jupyter.widget.control
+2026-01-11 18:27:07,896 - WARNING - No such comm: 8bf229a2-c76a-42b6-8a4a-3f88c2dcae47
+2026-01-11 18:27:07,896 - DEBUG - Current comms: []

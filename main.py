@@ -27,3 +27,5 @@ print(temp_max_mean,temp_min_mean)
 load_data = Load()
 load_data.load_file_inSQL(processed_data,'room_415')
 
+print(processed_data['timestamp'])
+
