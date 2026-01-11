@@ -68,5 +68,6 @@ class Reader:
         raw_data = self.raw_data_temp.join(self.raw_data_hum).join(self.raw_data_co2).join(self.raw_data_light).join(self.raw_data_pir)
         raw_data = raw_data.round(2)
         raw_data = raw_data.dropna(how='any')
+        raw_data.reset_index()
         return raw_data
 

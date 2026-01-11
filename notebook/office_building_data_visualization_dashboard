@@ -141,3 +141,51 @@ CREATE TABLE room_562 (
 2026-01-11 17:38:41,123 - INFO - There are 2043 outliers removed from the dataset
 2026-01-11 17:38:41,130 - INFO - There are 1064 outliers removed from the dataset
 2026-01-11 17:38:43,673 - INFO - Database created with table: room_415
+2026-01-11 17:46:04,654 - INFO - There are 2043 outliers removed from the dataset
+2026-01-11 17:46:04,661 - INFO - There are 1064 outliers removed from the dataset
+2026-01-11 17:46:08,035 - INFO - Database created with table: room_415
+2026-01-11 17:46:08,040 - INFO - BEGIN (implicit)
+2026-01-11 17:46:08,041 - INFO - PRAGMA main.table_info("room_415")
+2026-01-11 17:46:08,042 - INFO - [raw sql] ()
+2026-01-11 17:46:08,044 - INFO - COMMIT
+2026-01-11 17:46:08,045 - INFO - BEGIN (implicit)
+2026-01-11 17:46:08,047 - INFO - PRAGMA main.table_info("room_415")
+2026-01-11 17:46:08,048 - INFO - [raw sql] ()
+2026-01-11 17:46:08,141 - INFO - INSERT INTO room_415 (timestamp, temperature, humidity, co2, light, pir) VALUES (?, ?, ?, ?, ?, ?)
+2026-01-11 17:46:08,142 - INFO - [generated in 0.07524s] [('2013-08-23 23:05:00.000000', 23.32, 51.79, 521.67, 67.2, 0.0), ('2013-08-23 23:06:00.000000', 23.32, 51.78, 505.17, 67.83, 0.0), ('2013-08-23 23:07:00.000000', 23.32, 51.79, 515.67, 67.83, 0.0), ('2013-08-23 23:08:00.000000', 23.33, 51.79, 517.25, 68.33, 0.0), ('2013-08-23 23:09:00.000000', 23.33, 51.79, 515.75, 68.42, 0.0), ('2013-08-23 23:10:00.000000', 23.33, 51.79, 504.33, 68.25, 0.0), ('2013-08-23 23:11:00.000000', 23.33, 51.79, 519.58, 67.75, 0.0), ('2013-08-23 23:12:00.000000', 23.34, 51.79, 519.5, 68.17, 0.0)  ... displaying 10 of 8880 total bound parameter sets ...  ('2013-08-31 18:22:00.000000', 22.4, 58.75, 469.17, 48.42, 0.0), ('2013-08-31 18:23:00.000000', 22.41, 58.75, 463.17, 48.6, 0.0)]
+2026-01-11 17:46:08,144 - INFO - COMMIT
+2026-01-11 17:46:08,144 - INFO - No new data to add to table
+2026-01-11 17:46:08,147 - INFO - Database created with table: room_562
+2026-01-11 17:46:08,148 - INFO - BEGIN (implicit)
+2026-01-11 17:46:08,150 - INFO - PRAGMA main.table_info("room_562")
+2026-01-11 17:46:08,151 - INFO - [raw sql] ()
+2026-01-11 17:46:08,152 - INFO - PRAGMA temp.table_info("room_562")
+2026-01-11 17:46:08,153 - INFO - [raw sql] ()
+2026-01-11 17:46:08,154 - INFO - 
+CREATE TABLE room_562 (
+	id INTEGER NOT NULL, 
+	timestamp DATETIME NOT NULL, 
+	temperature FLOAT, 
+	humidity FLOAT, 
+	co2 FLOAT, 
+	light FLOAT, 
+	pir FLOAT, 
+	PRIMARY KEY (id), 
+	UNIQUE (timestamp)
+)
+
+
+2026-01-11 17:46:08,155 - INFO - [no key 0.00088s] ()
+2026-01-11 17:46:08,162 - INFO - COMMIT
+2026-01-11 17:46:08,163 - INFO - BEGIN (implicit)
+2026-01-11 17:46:08,165 - INFO - PRAGMA main.table_info("room_562")
+2026-01-11 17:46:08,166 - INFO - [raw sql] ()
+2026-01-11 17:46:08,248 - INFO - INSERT INTO room_562 (timestamp, temperature, humidity, co2, light, pir) VALUES (?, ?, ?, ?, ?, ?)
+2026-01-11 17:46:08,249 - INFO - [generated in 0.06261s] [('2013-08-24 17:50:00.000000', 22.07, 61.81, 255.58, 49.0, 27.5), ('2013-08-24 17:51:00.000000', 22.09, 61.38, 292.0, 49.67, 21.5), ('2013-08-24 17:52:00.000000', 22.1, 61.09, 286.5, 49.17, 15.5), ('2013-08-24 17:53:00.000000', 22.1, 60.94, 283.92, 49.42, 9.5), ('2013-08-24 17:54:00.000000', 22.12, 60.83, 279.67, 49.17, 3.5), ('2013-08-24 17:55:00.000000', 22.12, 60.75, 288.17, 50.42, 0.0), ('2013-08-24 17:56:00.000000', 22.12, 60.69, 280.17, 49.5, 0.0), ('2013-08-24 17:57:00.000000', 22.13, 60.64, 298.5, 48.92, 0.0)  ... displaying 10 of 8372 total bound parameter sets ...  ('2013-08-31 18:22:00.000000', 22.68, 58.48, 240.83, 2.42, 0.0), ('2013-08-31 18:23:00.000000', 22.68, 58.48, 231.25, 2.25, 0.0)]
+2026-01-11 17:46:08,277 - INFO - COMMIT
+2026-01-11 17:47:39,222 - DEBUG - matplotlib data path: C:\Users\Tessa\anaconda3\Lib\site-packages\matplotlib\mpl-data
+2026-01-11 17:47:39,228 - DEBUG - CONFIGDIR=C:\Users\Tessa\.matplotlib
+2026-01-11 17:47:39,281 - DEBUG - interactive is False
+2026-01-11 17:47:39,281 - DEBUG - platform is win32
+2026-01-11 17:47:39,358 - DEBUG - CACHEDIR=C:\Users\Tessa\.matplotlib
+2026-01-11 17:47:39,362 - DEBUG - Using fontManager instance from C:\Users\Tessa\.matplotlib\fontlist-v390.json
