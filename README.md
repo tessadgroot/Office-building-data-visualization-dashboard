@@ -15,7 +15,8 @@ The goal of this project is to demonstrate:
 This project was built as part of a structured learning path toward a data engineering / software engineering role.
 
 ## 🧱 Project Architecture
-office-building-data-visualization-dashboard/
+
+    office-building-data-visualization-dashboard/    
     ├── src/
     │   ├── reader/
     │   │   └── reader.py          # Reads CSV files and resamples data

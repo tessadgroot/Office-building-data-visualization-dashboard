@@ -1779,3 +1779,12 @@ CREATE TABLE room_562 (
 2026-01-13 10:36:35,664 - ERROR - No such comm target registered: jupyter.widget.control
 2026-01-13 10:36:35,696 - WARNING - No such comm: 3884de27-3da3-42c6-9657-1f427539fe44
 2026-01-13 10:36:35,697 - DEBUG - Current comms: []
+2026-01-13 11:02:39,321 - INFO - Removed 2024 outliers
+2026-01-13 11:02:39,354 - INFO - Removed 1040 outliers
+2026-01-13 11:03:41,324 - INFO - Adding 0 new rows
+2026-01-13 11:03:41,325 - INFO - No new data to add
+2026-01-13 11:03:41,371 - INFO - Adding 0 new rows
+2026-01-13 11:03:41,371 - INFO - No new data to add
+2026-01-13 11:29:43,046 - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-01-13 11:29:44,119 - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2026-01-13 11:29:45,092 - INFO - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
